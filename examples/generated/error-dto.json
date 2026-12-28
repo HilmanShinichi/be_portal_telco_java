@@ -1,4 +1,4 @@
 {
-  "kode" : "VOUCHER_KEDALUWARSA",
-  "pesan" : "Kode voucher sudah kedaluwarsa."
+  "kode" : "VOUCHER_EXPIRED",
+  "message" : "Voucher code has expired."
 }

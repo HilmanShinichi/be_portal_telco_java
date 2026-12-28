@@ -20,11 +20,11 @@ public class GenerateMockJson {
         mapper.writeValue(output.resolve("profile.json").toFile(),ApiResponse.ok("Get data profile success",store.profile));
         mapper.writeValue(output.resolve("voucher.json").toFile(),ApiResponse.ok("Redeem voucher success",new VoucherResponseDto("Voucher berhasil ditukar.")));
         var code=ErrorCode.VOUCHER_KEDALUWARSA;
-        var error=new ErrorResponse(code.name(),code.getPesan());
+        var error=new ErrorResponse(code.getCode(),code.getMessage());
         mapper.writeValue(output.resolve("error-dto.json").toFile(),error);
         var envelope=new java.util.LinkedHashMap<String,Object>();
-        envelope.put("status","failed"); envelope.put("message",error.pesan()); envelope.put("data",null);
-        envelope.put("kode",error.kode()); envelope.put("pesan",error.pesan());
+        envelope.put("status","failed"); envelope.put("message",error.message()); envelope.put("data",null);
+        envelope.put("kode",error.kode());
         mapper.writeValue(output.resolve("error.json").toFile(),envelope);
         System.out.println("JSON tersedia di "+output.toAbsolutePath());
     }

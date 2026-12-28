@@ -1,7 +1,6 @@
 {
   "status" : "failed",
-  "message" : "Kode voucher sudah kedaluwarsa.",
+  "message" : "Voucher code has expired.",
   "data" : null,
-  "kode" : "VOUCHER_KEDALUWARSA",
-  "pesan" : "Kode voucher sudah kedaluwarsa."
+  "kode" : "VOUCHER_EXPIRED"
 }

@@ -22,7 +22,7 @@ class PortalTest {
         mvc.perform(get("/api/v1/dashboard/usage").param("msisdn","081234567890"))
             .andExpect(status().isOk()).andExpect(jsonPath("$.data.balance").isNumber());
         mvc.perform(get("/api/v1/dashboard/usage").param("msisdn","080000000000").header("Accept-Language","en"))
-            .andExpect(status().isNotFound()).andExpect(jsonPath("$.kode").value("CUSTOMER_TIDAK_DITEMUKAN"))
+            .andExpect(status().isNotFound()).andExpect(jsonPath("$.kode").value("CUSTOMER_NOT_FOUND"))
             .andExpect(jsonPath("$.message").value("MSISDN number not found."));
     }
     @Test void core() throws Exception {
@@ -30,15 +30,19 @@ class PortalTest {
         mvc.perform(get("/api/v1/wallet/balance")).andExpect(status().isOk()).andExpect(jsonPath("$.data.balance").isNumber());
         mvc.perform(get("/api/v1/profile")).andExpect(status().isOk()).andExpect(jsonPath("$.data.nikMasked").exists());
         mvc.perform(post("/api/v1/vouchers/redeem").contentType("application/json").content("{\"code\":\"EXPIRED2026\"}"))
-            .andExpect(status().isConflict()).andExpect(jsonPath("$.kode").value("VOUCHER_KEDALUWARSA"));
+            .andExpect(status().isConflict()).andExpect(jsonPath("$.kode").value("VOUCHER_EXPIRED"));
         mvc.perform(post("/api/v1/wallet/payments").contentType("application/json").content("{\"amount\":-1,\"method\":\"qris\"}"))
             .andExpect(status().isBadRequest()).andExpect(jsonPath("$.status").value("failed"));
         mvc.perform(post("/api/v1/vouchers/redeem").contentType("application/json").content("{\"code\":\"TELCO2026EXTRA\"}"))
             .andExpect(status().isOk()).andExpect(jsonPath("$.data.message").isString());
         mvc.perform(post("/api/v1/vouchers/redeem").contentType("application/json").content("{\"code\":\"TELCO2026EXTRA\"}"))
-            .andExpect(status().isConflict()).andExpect(jsonPath("$.kode").value("VOUCHER_SUDAH_DIPAKAI"));
+            .andExpect(status().isConflict()).andExpect(jsonPath("$.kode").value("VOUCHER_ALREADY_REDEEMED"));
     }
     @Test void loginSession() throws Exception {
+        mvc.perform(post("/api/v1/auth/login").contentType("application/json"))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.kode").value("INVALID_DATA"))
+            .andExpect(jsonPath("$.message").value("Invalid data."));
         var result=mvc.perform(post("/api/v1/auth/login").contentType("application/json").content("{\"msisdn\":\"081234567890\",\"otp\":\"123456\"}"))
             .andExpect(status().isOk()).andReturn();
         var session=(MockHttpSession)result.getRequest().getSession(false);

@@ -27,9 +27,8 @@ public class LocalizationAdvice implements ResponseBodyAdvice<Object> {
         if(body==null || lang==null || !lang.trim().toLowerCase(Locale.ROOT).startsWith("en")) return body;
         if(!(mapper.valueToTree(body) instanceof ObjectNode node)) return body;
         if(node.has("data")) node.set("data",translate(node.get("data")));
-        if("failed".equals(node.path("status").asText())) {
+        if ("failed".equals(node.path("status").asText())) {
             node.set("message",translate(node.get("message")));
-            node.set("pesan",translate(node.get("pesan")));
         }
         return node;
     }

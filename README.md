@@ -37,7 +37,7 @@ curl -i 'http://localhost:3000/api/v1/dashboard/usage?msisdn=080000000000'
 curl -i -X POST http://localhost:3000/api/v1/vouchers/redeem -H 'Content-Type: application/json' -d '{"code":"EXPIRED2026","msisdn":"081234567890"}'
 ```
 
-Voucher demo TELCO2026EXTRA / TELCOHEMAT sukses satu kali per restart, EXPIRED2026 gagal, kode lainnya ditolak (validasi lebih ketat dibanding NestJS). SALDO_KURANG disediakan untuk latihan enum; pembayaran QRIS bukan pemotongan saldo jadi belum ada flow saldo kurang. HTTP 200/404/409 mengikuti kondisi; error internal tidak mengirim stack trace.
+Voucher demo TELCO2026EXTRA / TELCOHEMAT sukses satu kali per restart, EXPIRED2026 gagal, kode lainnya ditolak (validasi lebih ketat dibanding NestJS). INSUFFICIENT_BALANCE disediakan untuk latihan error code; pembayaran QRIS bukan pemotongan saldo jadi belum ada flow saldo kurang. HTTP 200/404/409 mengikuti kondisi; error internal tidak mengirim stack trace.
 
 ## Endpoint
 
@@ -60,9 +60,9 @@ Sukses:
 {"status":"successfully","message":"Get data packages success","data":[]}
 ```
 
-Gagal (HTTP 404):
+Failed (HTTP 404):
 ```json
-{"status":"failed","message":"Nomor MSISDN tidak ditemukan.","data":null,"kode":"CUSTOMER_TIDAK_DITEMUKAN","pesan":"Nomor MSISDN tidak ditemukan."}
+{"status":"failed","message":"MSISDN number not found.","data":null,"kode":"CUSTOMER_NOT_FOUND"}
 ```
 
 Versi Spring Boot 3.3.5 mengikuti sample kelas agar familiar; untuk deployment sungguhan gunakan versi yang masih didukung, update dependency dan tambahkan security/database sesuai kebutuhan.
