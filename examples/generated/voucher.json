@@ -1,0 +1,7 @@
+{
+  "status" : "successfully",
+  "message" : "Redeem voucher success",
+  "data" : {
+    "message" : "Voucher berhasil ditukar."
+  }
+}

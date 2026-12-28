@@ -1,0 +1,7 @@
+{
+  "status" : "failed",
+  "message" : "Kode voucher sudah kedaluwarsa.",
+  "data" : null,
+  "kode" : "VOUCHER_KEDALUWARSA",
+  "pesan" : "Kode voucher sudah kedaluwarsa."
+}

@@ -1,0 +1,37 @@
+{
+  "status" : "successfully",
+  "message" : "Get data packages success",
+  "data" : [ {
+    "id" : "pkg-01",
+    "name" : "Freedom Lite 20GB",
+    "price" : 55000,
+    "quotaGb" : 20,
+    "validityDays" : 30,
+    "description" : "Cocok untuk pemakaian harian ringan.",
+    "isFavorite" : true
+  }, {
+    "id" : "pkg-02",
+    "name" : "Super Stream 60GB",
+    "price" : 115000,
+    "quotaGb" : 60,
+    "validityDays" : 30,
+    "description" : "Kuota besar untuk streaming dan kerja.",
+    "isFavorite" : false
+  }, {
+    "id" : "pkg-03",
+    "name" : "Family Max 120GB",
+    "price" : 189000,
+    "quotaGb" : 120,
+    "validityDays" : 30,
+    "description" : "Bisa dibagi ke anggota keluarga.",
+    "isFavorite" : false
+  }, {
+    "id" : "pkg-04",
+    "name" : "Work Combo 25GB",
+    "price" : 75000,
+    "quotaGb" : 25,
+    "validityDays" : 30,
+    "description" : "Kuota utama + 100 menit telepon.",
+    "isFavorite" : false
+  } ]
+}

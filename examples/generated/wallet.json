@@ -1,0 +1,8 @@
+{
+  "status" : "successfully",
+  "message" : "Get data balance success",
+  "data" : {
+    "balance" : 125000,
+    "updatedAt" : "2026-12-28T04:45:13.855863893Z"
+  }
+}

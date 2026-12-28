@@ -1,0 +1,26 @@
+{
+  "status" : "successfully",
+  "message" : "Get data transactions success",
+  "data" : [ {
+    "id" : "trx-014",
+    "title" : "Isi Dompet Pulsa (QRIS)",
+    "amount" : 100000,
+    "type" : "credit",
+    "status" : "success",
+    "createdAt" : "2026-12-18T09:12:00.000Z"
+  }, {
+    "id" : "trx-013",
+    "title" : "Beli Paket Freedom Lite 20GB",
+    "amount" : 55000,
+    "type" : "debit",
+    "status" : "success",
+    "createdAt" : "2026-12-15T13:40:00.000Z"
+  }, {
+    "id" : "trx-012",
+    "title" : "Redeem Voucher TELCOHEMAT",
+    "amount" : 25000,
+    "type" : "credit",
+    "status" : "success",
+    "createdAt" : "2026-12-10T08:05:00.000Z"
+  } ]
+}
